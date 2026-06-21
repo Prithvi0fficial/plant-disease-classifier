@@ -19,22 +19,30 @@ IMAGE_SIZE = (256, 256)
 # Training
 # =========================
 BATCH_SIZE = 32
-NUM_WORKERS = 0      # Windows
+NUM_WORKERS = 0          # Windows
 EPOCHS = 10
-LEARNING_RATE = 0.001
+LEARNING_RATE = 1e-3
+RANDOM_SEED = 42
 
 # =========================
 # Model
 # =========================
-NUM_CLASSES = 38      # Number of Classes
+NUM_CLASSES = 38
 
 # =========================
 # Device
 # =========================
-DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+DEVICE = torch.device(
+    "cuda" if torch.cuda.is_available() else "cpu"
+)
 
 # =========================
-# Save Directory
+# Checkpoints
 # =========================
 CHECKPOINT_DIR = PROJECT_ROOT / "checkpoints"
-CHECKPOINT_DIR.mkdir(exist_ok=True)
+CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
+
+# =========================
+# Output Files
+# =========================
+BEST_MODEL_PATH = CHECKPOINT_DIR / "best_model.pth"
