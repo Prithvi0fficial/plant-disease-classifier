@@ -16,6 +16,12 @@ VAL_DIR = DATA_DIR / "val"
 IMAGE_SIZE = (256, 256)
 
 # =========================
+# Threshold
+# =========================
+CONFIDENCE_THRESHOLD = 0.70
+TOP_K = 3
+MODEL_VERSION = "MobileNetV2_v1.0"
+# =========================
 # Training
 # =========================
 BATCH_SIZE = 32
